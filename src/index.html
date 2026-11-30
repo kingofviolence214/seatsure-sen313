@@ -1,5 +1,143 @@
-public class App {
-    public static void main(String[] args) throws Exception {
-        System.out.println("Hello, World!");
-    }
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SeatSure Inter-City Bus Seat Selection and Online Ticket Booking Portal">
+  <title>SeatSure | Inter-City Bus Seat Booking</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">SS</span>
+        <div>
+          <h1>SeatSure</h1>
+          <p class="tagline">Inter-City Express Coach Booking</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="simulate-race-btn" class="btn btn-outline">
+          Simulate Double-Booking Race
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- Live region for screen-reader announcements -->
+    <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Step 1: Route Selection -->
+    <section aria-labelledby="route-heading" class="card">
+      <h2 id="route-heading">1. Select Your Inter-City Route</h2>
+      <div class="route-controls">
+        <div class="form-group">
+          <label for="route-select">Available Routes &amp; Departures</label>
+          <select id="route-select" name="route"></select>
+        </div>
+        <div id="route-meta" class="route-meta" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Concurrency / Race Condition Simulation Log -->
+    <section id="race-panel" class="card race-panel" aria-labelledby="race-heading" hidden>
+      <div class="race-header">
+        <h2 id="race-heading">Concurrency Simulation: HTTP 409 Conflict Demo</h2>
+        <button type="button" id="close-race-btn" class="btn btn-sm" aria-label="Close simulation log">Close</button>
+      </div>
+      <p class="muted-text">Simulating two users (User A &amp; User B) clicking the same available seat at the exact same millisecond.</p>
+      <pre id="race-log" class="race-log" tabindex="0"></pre>
+    </section>
+
+    <!-- Workspace Grid: Seat Map + Booking Form -->
+    <div class="booking-workspace">
+      <!-- Step 2: Interactive Seat Map -->
+      <section aria-labelledby="seatmap-heading" class="card">
+        <h2 id="seatmap-heading">2. Choose Up to 4 Seats</h2>
+        <p class="instructions">
+          Click a seat or use <strong>Arrow Keys</strong> (<kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd>) to navigate and <kbd>Enter</kbd>/<kbd>Space</kbd> to toggle.
+        </p>
+
+        <ul class="legend" aria-label="Seat status legend">
+          <li><span class="swatch swatch-available" aria-hidden="true"></span> Available</li>
+          <li><span class="swatch swatch-selected" aria-hidden="true"></span> Selected</li>
+          <li><span class="swatch swatch-booked" aria-hidden="true"></span> Booked</li>
+        </ul>
+
+        <div class="bus-cabin">
+          <div class="bus-front" aria-hidden="true">FRONT / DRIVER CABIN</div>
+          <div id="seat-grid" class="seat-grid" role="group" aria-label="Bus seat map"></div>
+        </div>
+      </section>
+
+      <!-- Step 3: Passenger Details & Fare Summary -->
+      <section aria-labelledby="passenger-heading" class="card">
+        <h2 id="passenger-heading">3. Passenger Details &amp; Checkout</h2>
+
+        <div class="fare-summary" aria-live="polite">
+          <div class="summary-row">
+            <span>Selected Seats (<span id="selected-count">0</span>/4):</span>
+            <strong id="selected-list">None</strong>
+          </div>
+          <div class="summary-row">
+            <span>Base Fare per Adult:</span>
+            <span id="base-fare-display">₦0</span>
+          </div>
+          <div class="summary-row total-row">
+            <span>Total Payable:</span>
+            <strong id="total-fare-display">₦0</strong>
+          </div>
+        </div>
+
+        <form id="booking-form" novalidate>
+          <div id="form-error-summary" class="error-summary" role="alert" hidden></div>
+
+          <div id="passenger-fields" class="passenger-fields">
+            <p class="empty-state">Select at least one seat from the bus map to enter passenger details.</p>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-email">Contact Email (for E-Ticket)</label>
+            <input type="email" id="contact-email" name="contactEmail" required placeholder="e.g. solomon@example.com">
+          </div>
+
+          <div class="form-group">
+            <label for="contact-phone">Phone Number (11 digits)</label>
+            <input type="tel" id="contact-phone" name="contactPhone" required pattern="[0-9]{11}" placeholder="e.g. 08012345678">
+          </div>
+
+          <button type="submit" id="checkout-btn" class="btn btn-primary btn-block" disabled>
+            Confirm &amp; Generate E-Ticket
+          </button>
+        </form>
+      </section>
+    </div>
+
+    <!-- Step 4: E-Ticket Output -->
+    <section id="ticket-section" class="card ticket-card" aria-labelledby="ticket-heading" hidden>
+      <div class="ticket-header">
+        <div>
+          <span class="ticket-badge">CONFIRMED E-TICKET</span>
+          <h2 id="ticket-heading">SeatSure Boarding Pass</h2>
+        </div>
+        <button type="button" id="print-ticket-btn" class="btn btn-outline">Print E-Ticket</button>
+      </div>
+
+      <div id="ticket-body" class="ticket-body"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>SEN 313 Internet Programming &amp; Technology &mdash; Group 9 (SeatSure)</p>
+    </div>
+  </footer>
+
+  <script src="js/qr.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

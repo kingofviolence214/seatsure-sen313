@@ -1,0 +1,97 @@
+{
+  "busTypes": {
+    "exec-32": {
+      "id": "exec-32",
+      "name": "Executive Coach (32-Seater 2x2)",
+      "columns": 5,
+      "rows": 8,
+      "layout": [
+        "1A", "1B", null, "1C", "1D",
+        "2A", "2B", null, "2C", "2D",
+        "3A", "3B", null, "3C", "3D",
+        "4A", "4B", null, "4C", "4D",
+        "5A", "5B", null, "5C", "5D",
+        "6A", "6B", null, "6C", "6D",
+        "7A", "7B", null, "7C", "7D",
+        "8A", "8B", null, "8C", "8D"
+      ],
+      "windowSeats": ["1A","1D","2A","2D","3A","3D","4A","4D","5A","5D","6A","6D","7A","7D","8A","8D"]
+    },
+    "vip-15": {
+      "id": "vip-15",
+      "name": "VIP Sprinter (15-Seater 2x1)",
+      "columns": 4,
+      "rows": 5,
+      "layout": [
+        "1A", "1B", null, "1C",
+        "2A", "2B", null, "2C",
+        "3A", "3B", null, "3C",
+        "4A", "4B", null, "4C",
+        "5A", "5B", null, "5C"
+      ],
+      "windowSeats": ["1A","1C","2A","2C","3A","3C","4A","4C","5A","5C"]
+    }
+  },
+  "routes": [
+    {
+      "id": "RT-101",
+      "origin": "Lagos (Jibowu)",
+      "destination": "Abuja (Utako)",
+      "departureTime": "06:30 AM",
+      "duration": "10h 30m",
+      "fare": 32000,
+      "busTypeId": "exec-32",
+      "bookedSeats": ["1A", "1B", "3C", "4D", "6A", "7B"]
+    },
+    {
+      "id": "RT-102",
+      "origin": "Ibadan (Challenge)",
+      "destination": "Lagos (Iyana Ipaja)",
+      "departureTime": "08:00 AM",
+      "duration": "2h 15m",
+      "fare": 6500,
+      "busTypeId": "vip-15",
+      "bookedSeats": ["1A", "2C", "4B"]
+    },
+    {
+      "id": "RT-103",
+      "origin": "Benin City (Uselu)",
+      "destination": "Lagos (Ajah)",
+      "departureTime": "07:15 AM",
+      "duration": "5h 30m",
+      "fare": 16500,
+      "busTypeId": "exec-32",
+      "bookedSeats": ["2A", "2B", "5C", "5D", "8A"]
+    },
+    {
+      "id": "RT-104",
+      "origin": "Abuja (Kubwa)",
+      "destination": "Kaduna (Mando)",
+      "departureTime": "09:00 AM",
+      "duration": "2h 45m",
+      "fare": 7500,
+      "busTypeId": "vip-15",
+      "bookedSeats": ["1C", "3A", "3B", "5C"]
+    },
+    {
+      "id": "RT-105",
+      "origin": "Enugu (Holy Ghost)",
+      "destination": "Port Harcourt (Waterlines)",
+      "departureTime": "07:45 AM",
+      "duration": "4h 00m",
+      "fare": 12000,
+      "busTypeId": "exec-32",
+      "bookedSeats": ["1D", "3A", "4B", "6C", "6D", "7A", "8D"]
+    },
+    {
+      "id": "RT-106",
+      "origin": "Ilorin (Geri Alimi)",
+      "destination": "Abuja (Zuba)",
+      "departureTime": "06:00 AM",
+      "duration": "6h 45m",
+      "fare": 18000,
+      "busTypeId": "vip-15",
+      "bookedSeats": ["2A", "4C"]
+    }
+  ]
+}
