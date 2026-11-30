@@ -28,10 +28,8 @@
   </header>
 
   <main id="main-content" class="container">
-    <!-- Live region for screen-reader announcements -->
     <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
 
-    <!-- Step 1: Route Selection -->
     <section aria-labelledby="route-heading" class="card">
       <h2 id="route-heading">1. Select Your Inter-City Route</h2>
       <div class="route-controls">
@@ -43,19 +41,16 @@
       </div>
     </section>
 
-    <!-- Concurrency / Race Condition Simulation Log -->
     <section id="race-panel" class="card race-panel" aria-labelledby="race-heading" hidden>
       <div class="race-header">
         <h2 id="race-heading">Concurrency Simulation: HTTP 409 Conflict Demo</h2>
         <button type="button" id="close-race-btn" class="btn btn-sm" aria-label="Close simulation log">Close</button>
       </div>
-      <p class="muted-text">Simulating two users (User A &amp; User B) clicking the same available seat at the exact same millisecond.</p>
+      <p class="muted-text">Simulating two users (User A &amp; User B) clicking the same available seat at the exact same moment.</p>
       <pre id="race-log" class="race-log" tabindex="0"></pre>
     </section>
 
-    <!-- Workspace Grid: Seat Map + Booking Form -->
     <div class="booking-workspace">
-      <!-- Step 2: Interactive Seat Map -->
       <section aria-labelledby="seatmap-heading" class="card">
         <h2 id="seatmap-heading">2. Choose Up to 4 Seats</h2>
         <p class="instructions">
@@ -69,12 +64,19 @@
         </ul>
 
         <div class="bus-cabin">
-          <div class="bus-front" aria-hidden="true">FRONT / DRIVER CABIN</div>
+          <div class="bus-front" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="9"></circle>
+              <line x1="3" y1="12" x2="9" y2="12"></line>
+              <line x1="15" y1="12" x2="21" y2="12"></line>
+              <line x1="12" y1="12" x2="12" y2="21"></line>
+            </svg>
+            FRONT / DRIVER CABIN
+          </div>
           <div id="seat-grid" class="seat-grid" role="group" aria-label="Bus seat map"></div>
         </div>
       </section>
 
-      <!-- Step 3: Passenger Details & Fare Summary -->
       <section aria-labelledby="passenger-heading" class="card">
         <h2 id="passenger-heading">3. Passenger Details &amp; Checkout</h2>
 
@@ -102,7 +104,7 @@
 
           <div class="form-group">
             <label for="contact-email">Contact Email (for E-Ticket)</label>
-            <input type="email" id="contact-email" name="contactEmail" required placeholder="e.g. solomon@example.com">
+            <input type="email" id="contact-email" name="contactEmail" required placeholder="e.g. passenger@example.com">
           </div>
 
           <div class="form-group">
@@ -117,7 +119,6 @@
       </section>
     </div>
 
-    <!-- Step 4: E-Ticket Output -->
     <section id="ticket-section" class="card ticket-card" aria-labelledby="ticket-heading" hidden>
       <div class="ticket-header">
         <div>

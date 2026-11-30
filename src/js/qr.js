@@ -1,4 +1,3 @@
-// Lightweight deterministic QR-style matrix generator on HTML5 Canvas
 window.SeatSureQR = {
   render(canvas, payload) {
     const ctx = canvas.getContext("2d");
@@ -8,11 +7,9 @@ window.SeatSureQR = {
     canvas.width = modules * cell;
     canvas.height = modules * cell;
 
-    // White background
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Deterministic hash stream from payload
     let hash = 2166136261;
     for (let i = 0; i < payload.length; i++) {
       hash ^= payload.charCodeAt(i);
@@ -28,12 +25,10 @@ window.SeatSureQR = {
       ctx.fillRect((ox + 2) * cell, (oy + 2) * cell, 3 * cell, 3 * cell);
     };
 
-    // Draw 3 standard QR finder patterns
     drawFinder(0, 0);
     drawFinder(modules - 7, 0);
     drawFinder(0, modules - 7);
 
-    // Fill data modules
     ctx.fillStyle = "#111827";
     let seed = Math.abs(hash);
     for (let r = 0; r < modules; r++) {

@@ -9,11 +9,10 @@ const state = {
   busTypes: {},
   routes: [],
   currentRoute: null,
-  selectedSeats: [], // Array of seat IDs e.g. ["2A", "2B"]
-  passengers: {}     // Map seatId -> { name, category }
+  selectedSeats: [],
+  passengers: {}
 };
 
-// DOM References
 const routeSelect = document.getElementById("route-select");
 const routeMeta = document.getElementById("route-meta");
 const seatGrid = document.getElementById("seat-grid");
@@ -44,6 +43,18 @@ function formatNaira(amount) {
   return `₦${Math.round(amount).toLocaleString("en-NG")}`;
 }
 
+function updateRouteMeta() {
+  const busType = state.busTypes[state.currentRoute.busTypeId];
+  const totalSeats = busType.layout.filter((s) => s !== null).length;
+  const availableCount = totalSeats - state.currentRoute.bookedSeats.length;
+
+  routeMeta.innerHTML = `
+    <strong>Coach:</strong> ${busType.name} (${availableCount}/${totalSeats} seats free)<br>
+    <strong>Duration:</strong> ${state.currentRoute.duration} &bull;
+    <strong>Fare:</strong> ${formatNaira(state.currentRoute.fare)}
+  `;
+}
+
 async function init() {
   try {
     const response = await fetch("data/routes.json");
@@ -57,7 +68,7 @@ async function init() {
     selectRoute(state.routes[0].id);
     bindEvents();
   } catch (err) {
-    routeMeta.textContent = "Failed to load routes data. Please run via a local HTTP server.";
+    routeMeta.textContent = "Failed to load routes data. Serve the folder over HTTP rather than file://.";
     console.error(err);
   }
 }
@@ -78,13 +89,7 @@ function selectRoute(routeId) {
   ticketSection.hidden = true;
   errorSummaryEl.hidden = true;
 
-  const busType = state.busTypes[state.currentRoute.busTypeId];
-  routeMeta.innerHTML = `
-    <strong>Coach:</strong> ${busType.name}<br>
-    <strong>Duration:</strong> ${state.currentRoute.duration} &bull;
-    <strong>Fare:</strong> ${formatNaira(state.currentRoute.fare)}
-  `;
-
+  updateRouteMeta();
   renderSeatMap();
   updateCheckoutUI();
   announce(`Loaded route ${state.currentRoute.origin} to ${state.currentRoute.destination}.`);
@@ -155,7 +160,6 @@ function toggleSeat(seatId) {
     announce(`Seat ${seatId}, ${position}, selected.`);
   }
 
-  // Update button attributes without rebuilding entire DOM (preserves focus)
   const btn = seatGrid.querySelector(`button[data-seat-id="${seatId}"]`);
   if (btn) {
     const nowSelected = state.selectedSeats.includes(seatId);
@@ -245,7 +249,6 @@ function handleGridKeydown(e) {
     ArrowRight: [0, 1]
   }[e.key];
 
-  // Move across grid coordinates, skipping null aisle spacers
   while (true) {
     row += step[0];
     col += step[1];
@@ -288,7 +291,7 @@ function validateAndSubmit(e) {
   if (!/^[0-9]{11}$/.test(phoneInput.value.trim())) {
     errors.push({
       fieldId: "contact-phone",
-      msg: "Enter a valid 11-digit Nigerian phone number."
+      msg: "Enter a valid 11-digit phone number."
     });
   }
 
@@ -314,7 +317,6 @@ function completeBooking(email, phone) {
   const total = calculateTotal();
   const route = state.currentRoute;
 
-  // Mark seats as booked in state
   route.bookedSeats.push(...state.selectedSeats);
 
   const passengerRows = state.selectedSeats
@@ -346,6 +348,7 @@ function completeBooking(email, phone) {
 
   state.selectedSeats = [];
   state.passengers = {};
+  updateRouteMeta();
   renderSeatMap();
   updateCheckoutUI();
 
@@ -354,7 +357,6 @@ function completeBooking(email, phone) {
   announce(`Booking confirmed. Reference ${ref}.`);
 }
 
-// Challenge Requirement: Simulated Concurrent Booking Race (HTTP 409 Conflict)
 function runConcurrencySimulation() {
   const route = state.currentRoute;
   const busType = state.busTypes[route.busTypeId];
@@ -381,10 +383,10 @@ function runConcurrencySimulation() {
 
   setTimeout(() => {
     const t2 = performance.now().toFixed(2);
-    // Server acquires row-level lock / atomic conditional UPDATE
     route.bookedSeats.push(targetSeat);
     state.selectedSeats = state.selectedSeats.filter((s) => s !== targetSeat);
     delete state.passengers[targetSeat];
+    updateRouteMeta();
     renderSeatMap();
     updateCheckoutUI();
 
@@ -401,17 +403,14 @@ function runConcurrencySimulation() {
 function bindEvents() {
   routeSelect.addEventListener("change", (e) => selectRoute(e.target.value));
 
-  // Single delegated event listener on the seat map container
   seatGrid.addEventListener("click", (e) => {
     const seatBtn = e.target.closest("button.seat-btn");
     if (!seatBtn || seatBtn.disabled) return;
     toggleSeat(seatBtn.dataset.seatId);
   });
 
-  // Full keyboard arrow navigation on seat map
   seatGrid.addEventListener("keydown", handleGridKeydown);
 
-  // Delegated input listeners for dynamic passenger fields
   passengerFieldsEl.addEventListener("input", (e) => {
     const seatId = e.target.dataset.seatInput;
     const field = e.target.dataset.field;
