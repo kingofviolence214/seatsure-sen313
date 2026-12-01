@@ -1,18 +1,60 @@
-## Getting Started
+# SeatSure
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+SeatSure is a static inter-city bus seat selection and e-ticket booking interface built with HTML, CSS, and JavaScript. It demonstrates route selection, seat-map navigation, passenger fare categories, form validation, printing, QR rendering, and a concurrent double-booking conflict simulation.
 
-## Folder Structure
+## Run locally
 
-The workspace contains two folders by default, where:
+SeatSure requires an HTTP server because it loads `data/routes.json` with `fetch`.
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+1. Install [Node.js](https://nodejs.org/) 18 or later.
+2. Open a terminal in the project directory.
+3. Start a local server:
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+   ```text
+   python -m http.server 5500
+   ```
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+   Alternatively, use the VS Code Live Server extension.
+4. Visit `http://localhost:5500/`.
 
-## Dependency Management
+Do not open `index.html` directly through a `file://` URL; browser security rules prevent the route data from loading reliably.
 
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+## Project structure
+
+```text
+.
+|-- index.html          # Application markup
+|-- css/
+|   `-- styles.css      # Layout, components, accessibility, and print styles
+|-- js/
+|   |-- app.js          # Route, seat, booking, validation, and simulation logic
+|   `-- qr.js           # Local QR-code rendering
+|-- data/
+|   `-- routes.json     # Coach layouts and route catalog
+|-- tests/
+|   `-- validate-project.js
+`-- TESTING.md          # Manual and automated verification checklist
+```
+
+## Features
+
+- Six preconfigured inter-city routes and two coach layouts.
+- Available, selected, and already-booked seat states.
+- Up to four seats per booking.
+- Adult, student, and child fares.
+- Required passenger, email, and Nigerian 11-digit phone validation.
+- Accessible seat-map controls and live status announcements.
+- Printable e-ticket with booking reference and QR code.
+- HTTP 409-style double-booking race demonstration.
+
+## Automated validation
+
+Run the dependency-free project checks:
+
+```text
+node tests/validate-project.js
+```
+
+The checks validate required files, HTML asset references and controls, route/coaching data structure, seat IDs, layouts, booked seats, and fares.
+
+For browser behavior and edge-case verification, follow [TESTING.md](TESTING.md).
