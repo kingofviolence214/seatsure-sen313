@@ -58,3 +58,4 @@ node tests/validate-project.js
 The checks validate required files, HTML asset references and controls, route/coaching data structure, seat IDs, layouts, booked seats, and fares.
 
 For browser behavior and edge-case verification, follow [TESTING.md](TESTING.md).
+Omotoso Oluwatomisin BU24CSC1090 Form handler and Accessibility 
