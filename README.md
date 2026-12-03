@@ -59,3 +59,4 @@ The checks validate required files, HTML asset references and controls, route/co
 
 For browser behavior and edge-case verification, follow [TESTING.md](TESTING.md).
 Omotoso Oluwatomisin BU24CSC1090 Form handler and Accessibility 
+Jimoh Iseoluwa Faruq BU24CSC1063 Ticket & Booking Summary Views
