@@ -1,6 +1,6 @@
 # SeatSure
 
-SeatSure is a static inter-city bus seat selection and e-ticket booking interface built with HTML, CSS, and JavaScript. It demonstrates route selection, seat-map navigation, passenger fare categories, form validation, printing, QR rendering, and a concurrent double-booking conflict simulation.
+SeatSure is a static inter-city bus seat selection and e-ticket booking interface built with HTML, CSS, and JavaScript. It demonstrates route selection, seat-map navigation, passenger fare categories, form validation, printing, QR rendering, and a concurrent double-booking conflict simulation..
 
 ## Run locally
 
