@@ -65,3 +65,4 @@ Surulere David BU24SEN1114 Styling and Layout
 Eniola Emmanuel Olamiposi BU24CSC1134 Responsive design & QA
 Chikezie Nnebedum BU24CSC1094 Ticket Verification & Cross-Browser Testing
 Femi-Philips Timisooreoluwa BU24CSC1046 Documentation and UI Review
+Adeyanju Ayomide Victoria BU24CSC1008 Technical documentation,Test logs & QA
